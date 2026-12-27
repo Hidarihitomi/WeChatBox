@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_background">#07C160</color>
+    <color name="coui_window">#F0F1F2</color>
+    <bool name="light_system_bars">true</bool>
+</resources>

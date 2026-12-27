@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">微信助手</string>
+    <string name="module_description">保留被撤回的微信消息，并自定义本地撤回提示。</string>
+    <string name="connected">已连接 LSPosed</string>
+    <string name="connected_summary">API %1$d · 设置会同步到微信</string>
+    <string name="connecting">正在读取设置</string>
+    <string name="connecting_summary">已连接 LSPosed，请稍候</string>
+    <string name="offline">未连接 LSPosed</string>
+    <string name="offline_summary">请启用模块，勾选微信作用域后重新打开助手。</string>
+    <string name="read_error">无法读取设置</string>
+    <string name="read_error_summary">请检查 LSPosed 服务后重试。</string>
+    <string name="retry">重试</string>
+    <string name="write_error">保存失败，设置未更新。请重试。</string>
+    <string name="saving">正在保存</string>
+    <string name="messages">消息</string>
+    <string name="anti_revoke">防撤回</string>
+    <string name="anti_revoke_summary">在聊天中保留被撤回的消息</string>
+    <string name="tip">显示撤回提示</string>
+    <string name="tip_summary">在原消息下方插入一条本地提示</string>
+    <string name="template">提示文案</string>
+    <string name="template_hint">留空使用默认文案</string>
+    <string name="preview_example">小林撤回了一条消息</string>
+    <string name="preview">预览</string>
+    <string name="insert_name">插入昵称</string>
+    <string name="reset_template">恢复默认</string>
+    <string name="edit_help">{name} 会替换为撤回者的昵称。</string>
+    <string name="counter">%1$d/%2$d</string>
+    <string name="edit_unavailable">设置暂不可用，草稿已保留。</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="about">关于</string>
+    <string name="about_title">微信助手 %1$s</string>
+    <string name="guide">使用说明</string>
+    <string name="guide_text">请在 LSPosed 中启用微信助手，将微信加入作用域，并重新启动微信。需要 libxposed API 102 或更高版本。\n\n首次启动或微信更新后，模块需要重新扫描，启动时间可能稍长。\n\n防撤回只对启用后收到的撤回操作生效。提示文案仅在本机显示。</string>
+    <string name="done">知道了</string>
+</resources>
