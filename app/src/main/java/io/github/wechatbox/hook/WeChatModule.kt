@@ -60,7 +60,7 @@ class WeChatModule : XposedModule() {
             // 此阶段的 defaultClassLoader 是安装包早期的 PathClassLoader。
             // 微信启动后会换成 Tinker 的 DelegateLastClassLoader 来加载热补丁类，
             // 直接在这里 Hook 只会命中旧类，运行时不会触发，因此先完成扫描，等
-            // Application.attach 之后再按实际运行时 ClassLoader 安装 Hook。
+            // Application 创建完成后再使用实际运行时 ClassLoader 安装 Hook。
             val appInfo = param.applicationInfo
             val scanPaths = scanSources(appInfo)
             val scanSig = buildString {
@@ -108,31 +108,29 @@ class WeChatModule : XposedModule() {
         }
     }
 
-    /**
-     * 注册在宿主 Application 就绪后才解析并安装业务 Hook 的触发点。
-     * 主触发是 Application.attach，Instrumentation.callApplicationOnCreate 做兜底。
-     */
+    /** 在公开的 newApplication 返回后绑定，若尚未成功则在 onCreate 后重试。 */
     private fun armRuntimeBinding() {
-        var attachHooked = false
         try {
-            val attach = Application::class.java.getDeclaredMethod("attach", Context::class.java)
-            hook(attach).intercept(object : XposedInterface.Hooker {
+            val newApplication = Instrumentation::class.java.getMethod(
+                "newApplication",
+                ClassLoader::class.java,
+                String::class.java,
+                Context::class.java,
+            )
+            hook(newApplication).intercept(object : XposedInterface.Hooker {
                 override fun intercept(chain: XposedInterface.Chain): Any? {
                     val result = chain.proceed()
-                    val app = chain.thisObject as? Application
-                    if (app != null) {
-                        bindRuntime(app.classLoader)
-                    }
+                    // 使用已创建的 Application，传入的 ClassLoader 可能仍是热更新前的实例。
+                    if (result is Application) bindRuntime(result.classLoader)
                     return result
                 }
             })
-            attachHooked = true
         } catch (t: Throwable) {
-            log(Log.WARN, TAG, "Hook Application.attach 失败，将使用兜底触发点", t)
+            log(Log.WARN, TAG, "Hook newApplication 失败，将使用 callApplicationOnCreate", t)
         }
 
         try {
-            val onCreate = Instrumentation::class.java.getDeclaredMethod(
+            val onCreate = Instrumentation::class.java.getMethod(
                 "callApplicationOnCreate",
                 Application::class.java,
             )
@@ -150,10 +148,6 @@ class WeChatModule : XposedModule() {
             })
         } catch (t: Throwable) {
             log(Log.WARN, TAG, "Hook callApplicationOnCreate 失败", t)
-        }
-
-        if (!attachHooked) {
-            log(Log.WARN, TAG, "Application.attach 触发点不可用")
         }
     }
 

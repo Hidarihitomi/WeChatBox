@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.wechatbox"
         minSdk = 31
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.2-coui.1"
+        versionCode = 6
+        versionName = "1.2"
     }
 
     buildTypes {
